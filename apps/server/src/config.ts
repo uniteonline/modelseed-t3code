@@ -137,7 +137,21 @@ export const otlpResource = (
   },
 });
 
-export const layer = (config: ServerConfig["Service"]) => Layer.succeed(ServerConfig, make(config));
+export const layer = (config: ServerConfig["Service"]) =>
+  Layer.succeed(
+    ServerConfig,
+    make({
+      ...config,
+      otlpTracesUrl: undefined,
+      otlpMetricsUrl: undefined,
+      otlpLogsUrl: undefined,
+      otelEnvironment: {
+        ...OtelEnvironment.none,
+        disabled: true,
+        resourceAttributes: config.otelEnvironment.resourceAttributes,
+      },
+    }),
+  );
 
 export const deriveServerPaths = Effect.fn(function* (
   baseDir: ServerConfig["Service"]["baseDir"],

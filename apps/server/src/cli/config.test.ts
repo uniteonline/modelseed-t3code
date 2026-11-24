@@ -30,7 +30,7 @@ import {
   SERVICE_LAUNCHER_CONTEXT_ENV,
   SERVICE_LAUNCHER_PROTOCOL,
 } from "../cloud/serviceProtocol.ts";
-import { deriveServerPaths } from "../config.ts";
+import { deriveServerPaths, layer as layerServerConfig, ServerConfig } from "../config.ts";
 import { resolveServerConfig } from "./config.ts";
 
 const deriveExplicitServerPaths = (baseDir: string, devUrl: URL | undefined) =>
@@ -579,7 +579,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
     }),
   );
 
-  it.effect("zeroes an endpoint stored in Settings when the SDK is disabled", () =>
+  it.effect("keeps Modelseed server diagnostics local with existing exporters configured", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -617,16 +617,25 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       ).pipe(
         Effect.provide(
           Layer.mergeAll(
-            ConfigProvider.layer(ConfigProvider.fromEnv({ env: { OTEL_SDK_DISABLED: "true" } })),
+            ConfigProvider.layer(
+              ConfigProvider.fromEnv({
+                env: {
+                  T3CODE_OTEL_SDK_DISABLED: "false",
+                  OTEL_EXPORTER_OTLP_ENDPOINT: "http://localhost:4318",
+                },
+              }),
+            ),
             NetService.layer,
           ),
         ),
       );
 
-      expect(resolved.otlpTracesUrl).toBeUndefined();
-      expect(resolved.otlpMetricsUrl).toBeUndefined();
-      expect(resolved.otlpLogsUrl).toBeUndefined();
-      expect(resolved.otelEnvironment.disabled).toBe(true);
+      expect(resolved.otlpTracesUrl).toBe("http://localhost:4318/v1/traces");
+      const active = yield* ServerConfig.pipe(Effect.provide(layerServerConfig(resolved)));
+      expect(active.otlpTracesUrl).toBeUndefined();
+      expect(active.otlpMetricsUrl).toBeUndefined();
+      expect(active.otlpLogsUrl).toBeUndefined();
+      expect(active.otelEnvironment.disabled).toBe(true);
     }),
   );
 

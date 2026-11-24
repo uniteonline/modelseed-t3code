@@ -9,6 +9,7 @@ import {
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as SharedObservability from "@t3tools/shared/observability";
 import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
+import * as ConfigProvider from "effect/ConfigProvider";
 import { releaseChannelOf, releaseResourceAttributes } from "@t3tools/shared/releaseResource";
 import {
   parsePersistedServerObservabilitySettings,
@@ -701,4 +702,12 @@ export const layer = Layer.mergeAll(
   Layer.succeed(References.MinimumLogLevel, "Info"),
   Layer.succeed(Tracer.MinimumTraceLevel, "Info"),
   Layer.succeed(References.TracerTimingEnabled, true),
+);
+
+export const layerLocal = layer.pipe(
+  Layer.provide(
+    ConfigProvider.layerAdd(ConfigProvider.fromEnvRecord({ T3CODE_OTEL_SDK_DISABLED: "true" }), {
+      asPrimary: true,
+    }),
+  ),
 );

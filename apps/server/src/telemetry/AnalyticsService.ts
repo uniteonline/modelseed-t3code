@@ -362,3 +362,11 @@ export const make = Effect.gen(function* () {
 });
 
 export const layer = Layer.effect(AnalyticsService, make);
+
+export const layerDisabled = Layer.succeed(AnalyticsService, {
+  // @effect-diagnostics-next-line effectFnOpportunity:off - The disabled recorder produces no span.
+  record: () => Effect.void,
+  flush: Effect.void,
+  // @effect-diagnostics-next-line effectFnOpportunity:off - The disabled recorder produces no span.
+  recordOwners: () => Effect.void,
+});

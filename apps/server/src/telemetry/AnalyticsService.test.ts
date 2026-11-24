@@ -83,6 +83,15 @@ type Respond = (
   request: HttpClientRequest.HttpClientRequest,
 ) => Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError>;
 
+it.effect("drops Modelseed product events without constructing a collector or identity", () =>
+  Effect.gen(function* () {
+    const analytics = yield* AnalyticsService.AnalyticsService;
+    yield* analytics.record("server.boot.heartbeat");
+    yield* analytics.recordOwners([{ source: "device", ownerId: "fixture" }], "client");
+    yield* analytics.flush;
+  }).pipe(Effect.provide(AnalyticsService.layerDisabled)),
+);
+
 const respondWithStatus =
   (status: number): Respond =>
   (request) =>
