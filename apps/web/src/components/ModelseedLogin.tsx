@@ -100,6 +100,15 @@ function LoginScreen({
                 <Button type="submit">Войти</Button>
               </form>
               <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-border pt-5">
+                <div className="col-span-2 grid">
+                  <Button
+                    variant="outline"
+                    type="button"
+                    onClick={() => void send({ kind: "oauth", provider: "google" })}
+                  >
+                    Войти через Google
+                  </Button>
+                </div>
                 <Button
                   variant="outline"
                   type="button"

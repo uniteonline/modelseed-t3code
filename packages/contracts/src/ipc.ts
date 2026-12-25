@@ -1097,7 +1097,7 @@ export const ModelseedLoginAction = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("verify"), code: Schema.String }),
   Schema.Struct({
     kind: Schema.Literal("oauth"),
-    provider: Schema.Literals(["github", "telegram", "account"]),
+    provider: Schema.Literals(["google", "github", "telegram", "account"]),
   }),
 ]);
 export type ModelseedLoginAction = typeof ModelseedLoginAction.Type;
