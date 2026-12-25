@@ -149,7 +149,12 @@ jobs:
             rm -f "$tmp_idx"
             GIT_INDEX_FILE="$tmp_idx" git read-tree "$src_ref"
             GIT_INDEX_FILE="$tmp_idx" git rm -rf --cached --quiet --ignore-unmatch .github/workflows
-            git ls-tree -r HEAD -- .github/workflows | GIT_INDEX_FILE="$tmp_idx" git update-index --index-info
+            while IFS=$'\t' read -r meta path; do
+              [ -n "$path" ] || continue
+              local mode="${meta%% *}"
+              local sha="${meta##* }"
+              GIT_INDEX_FILE="$tmp_idx" git update-index --add --cacheinfo "${mode},${sha},${path}"
+            done < <(git ls-tree -r HEAD -- .github/workflows)
             local tree_sha
             tree_sha="$(GIT_INDEX_FILE="$tmp_idx" git write-tree)"
             rm -f "$tmp_idx"
