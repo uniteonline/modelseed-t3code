@@ -1081,8 +1081,9 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
   ];
 }
 
-// Account startup and its locale add files to Electron's packaged compile cache.
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 96;
+// Native Windows builds run prepare-server-compile-cache against the packaged Electron binary,
+// adding one V8 bytecode file per server chunk alongside the ~72 base payload files.
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 512;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {
