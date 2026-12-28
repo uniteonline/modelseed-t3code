@@ -1,8 +1,8 @@
-// @effect-diagnostics nodeBuiltinImport:off globalTimers:off -- This is the desktop login and browser callback lifecycle.
+// oxlint-disable effecttsgo/node-builtin-import -- This is the desktop login and browser callback lifecycle.
 import * as NodeCrypto from "node:crypto";
 import * as NodeHttp from "node:http";
 import { app, shell } from "electron";
-import type { ModelseedLoginAction, ModelseedLoginStatus } from "@t3tools/contracts";
+import type { ModelseedLoginAction, ModelseedLoginStatus } from "@t3tools/contracts/ipc";
 import {
   createModelseedAccountClient,
   MODELSEED_CONSOLE,

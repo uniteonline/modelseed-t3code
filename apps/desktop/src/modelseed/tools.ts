@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Native installers extract their verified archives into a temporary directory.
+// oxlint-disable effecttsgo/node-builtin-import -- Native installers extract their verified archives into a temporary directory.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalTimers:off -- Read progress from the file written by the Windows curl process.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers -- Read progress from the file written by the Windows curl process.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";

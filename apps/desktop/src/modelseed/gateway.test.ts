@@ -1,4 +1,4 @@
-// @effect-diagnostics globalFetch:off -- Use the same HTTP streaming implementation as the desktop relay.
+// oxlint-disable effecttsgo/global-fetch -- Use the same HTTP streaming implementation as the desktop relay.
 import { expect, it } from "vite-plus/test";
 import { startModelseedGateway } from "./gateway.ts";
 

@@ -2,7 +2,11 @@
 import { useEffect, useEffectEvent, useRef, useState, type SubmitEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { GithubIcon, LoaderCircleIcon, SendIcon } from "lucide-react";
-import type { DesktopBridge, ModelseedLoginAction, ModelseedLoginStatus } from "@t3tools/contracts";
+import type {
+  DesktopBridge,
+  ModelseedLoginAction,
+  ModelseedLoginStatus,
+} from "@t3tools/contracts/ipc";
 import "@fontsource-variable/inter";
 import "../index.css";
 import { Button } from "./ui/button";

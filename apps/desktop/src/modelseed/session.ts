@@ -1,10 +1,11 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off globalTimers:off -- Electron owns the lifetime of the account session and exchange-rate cache.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-timers -- Electron owns the lifetime of the account session and exchange-rate cache.
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import { app, dialog, safeStorage } from "electron";
 import * as Redacted from "effect/Redacted";
 
-import type { DesktopBackendBootstrap, ModelseedBalance } from "@t3tools/contracts";
+import type { DesktopBackendBootstrap } from "@t3tools/contracts/desktopBootstrap";
+import type { ModelseedBalance } from "@t3tools/contracts/ipc";
 import {
   createModelseedAccountClient,
   isModelseedAccountError,

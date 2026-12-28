@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- The loopback relay forwards native request and response streams.
+// oxlint-disable effecttsgo/node-builtin-import -- The loopback relay forwards native request and response streams.
 import * as NodeCrypto from "node:crypto";
 import * as NodeHttp from "node:http";
 import * as NodeStream from "node:stream";

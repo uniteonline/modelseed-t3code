@@ -1,5 +1,4 @@
-// @effect-diagnostics globalDate:off -- Device expiry uses the account service's wall-clock time.
-// @effect-diagnostics nodeBuiltinImport:off -- The desktop main process uses Windows' local crypto runtime.
+// oxlint-disable effecttsgo/global-date, effecttsgo/node-builtin-import -- Device expiry uses wall-clock time and the desktop main process uses Windows' local crypto runtime.
 import * as NodeCrypto from "node:crypto";
 import * as Schema from "effect/Schema";
 

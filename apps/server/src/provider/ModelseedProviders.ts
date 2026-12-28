@@ -1,11 +1,10 @@
+import type { DesktopBackendBootstrap } from "@t3tools/contracts/desktopBootstrap";
+import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import {
   ProviderDriverKind,
-  type DesktopBackendBootstrap,
   type ProviderInstanceConfigMap,
-  type ProviderOptionDescriptor,
-  type ServerProvider,
-  type ServerProviderModel,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";

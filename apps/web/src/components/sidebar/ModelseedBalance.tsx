@@ -1,6 +1,6 @@
 /* oxlint-disable t3code/no-untranslated-copy -- Modelseed Windows edition uses Russian. */
 import { useEffect, useState } from "react";
-import type { DesktopBridge, ModelseedBalance } from "@t3tools/contracts";
+import type { DesktopBridge, ModelseedBalance } from "@t3tools/contracts/ipc";
 
 const rubles = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB" });
 const credits = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3 });
